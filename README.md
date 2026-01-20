@@ -16,34 +16,34 @@ password: admin
 - Create unlimited Qr codes
 - Docker compose support
 - Control panel with 2 access levels
-- Multi-account 
+- Multi-account
 - Dashboard with advanced statistics on Qr codes created and on scans
 - Bulk download, bulk delete
 - Dynamic Qr code
-    - Create, modify, and delete Qr codes
-    - You can download your Qr codes when you want
-    - URL shortener with redirect
-    - Enable or disable the link redirect
+  - Create, modify, and delete Qr codes
+  - You can download your Qr codes when you want
+  - URL shortener with redirect
+  - Enable or disable the link redirect
 - Static Qr code
-    - Text QR Code
-    - Email QR Code
-    - Phone QR Code
-    - Sms QR Code
-    - Whatsapp QR Code
-    - Skype QR Code
-    - Location QR Code
-    - Vcard QR Code
-    - Event/calendar QR Code
-    - Bookmark QR Code
-    - Wifi QR Code
-    - Paypal QR Code
-    - Bitcoin QR Code
+  - Text QR Code
+  - Email QR Code
+  - Phone QR Code
+  - Sms QR Code
+  - Whatsapp QR Code
+  - Skype QR Code
+  - Location QR Code
+  - Vcard QR Code
+  - Event/calendar QR Code
+  - Bookmark QR Code
+  - Wifi QR Code
+  - Paypal QR Code
+  - Bitcoin QR Code
 - Customization of Qr codes
-    - 6 formats for images
-    - Foreground color
-    - Background color
-    - 4 levels of precision
-    - 10 sizes
+  - 6 formats for images
+  - Foreground color
+  - Background color
+  - 4 levels of precision
+  - 10 sizes
 - Responsive bootstrap-based design
 - Easy to understand and expand code
 - Full OOP with classes and well-documented
@@ -57,9 +57,13 @@ password: admin
 - Docker compose file
 
 ## Setup with docker compose
+
 1. download docker-compose.yml file
 2. Start docker stack
+
 ```bash
 docker compose build --no-cache && docker compose up -d
 ```
+
 3. Open your browser at http://localhost:80 and login with (username: superadmin, password: superadmin)
+4. 你可以在download.html自定义二维码扫描跳转界面，根据业务需求，可以修改对应的链接
