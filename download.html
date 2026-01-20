@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOLOLO波咯咯</title>
+    <style>
+        body { 
+            font-family: sans-serif; 
+            text-align: center; 
+            padding: 40px; 
+            background: linear-gradient(135deg, #ffe5d9 50%, #c76203 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: #fcc8a1;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 400px;
+            width: 90%;
+        }
+        .logo { 
+            max-width: 120px; 
+            margin-bottom: 20px;
+            border-radius: 20px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        /* .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        } */
+        .download-button {
+            display: inline-block;
+            padding: 15px 40px;
+            font-size: 16px;
+            color: #fff;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        .download-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        .device-info {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #999;
+        }
+        .tips {
+            margin-top: 20px; 
+            font-size: 14px; 
+            color: #666;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="https://boll-firmware.oss-cn-shanghai.aliyuncs.com/user_guide/BOLOLO_216.png" alt="APP Logo" class="logo">
+
+        <h1>下载 BOLOLO波咯咯</h1>
+        <!-- <p class="subtitle" id="deviceType">正在检测您的设备...</p> -->
+          
+        <a href="#" class="download-button" id="downloadBtn">
+            点击立即下载
+        </a>
+
+        <p class="tips" id="tips">
+            如果下载未开始，请检查浏览器权限或尝试使用其他浏览器。
+        </p>
+    </div>
+
+    <script>
+
+        const API_BASE_URL = ''; // 待后端接口补充
+        const Fail_config={
+            android:{
+                version:"1.8.81",
+                downloadUrl:"https://dl.bololoapp3.com/apk/1.8.81-release.apk"//备用下载链接（如果有问题这里视具体版本做调整）
+            },
+            iOS:{
+                version:"1.8.81",
+                appStoreUrl:" https://apps.apple.com/cn/app/bololo%E6%B3%A2%E5%92%AF%E5%92%AF/id6502942311"//备用下载链接（如果有问题这里视具体版本做调整）
+            }
+        };
+
+        // 检测设备类型
+        function detectDevice() {
+            const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+            
+            // 检测 iOS
+            if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+                return 'iOS';
+            }
+            // 检测 Android
+            else if (/android/i.test(userAgent)) {
+                return 'Android';
+            }
+            // 其他设备
+            else {
+                return 'Other';
+            }
+        }
+
+        async function getLatestVersionInfo() {
+            try{
+                const response = await fetch(`${API_BASE_URL}/app/latest-version`,//具体接口名称待后端提供
+                {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                if (!response.ok) {
+                    throw new Error('HTTP error! status: ${response.status}');
+                }
+                const result = await response.json();
+                if(result.code===200 && result.data){
+                    return result.data;
+            }else{
+                throw new Error('数据格式错误');
+            }
+        }
+        catch(error){
+                console.error('获取最新版本信息失败，使用备用链接:',error);
+                return Fail_config;
+            }   
+        }
+    async function initDownloadPage() {
+        const deviceType = detectDevice();
+        const downloadBtn = document.getElementById('downloadBtn');
+        const deviceTypeText = document.getElementById('deviceType');
+        const tipsText = document.getElementById('tips');
+        const versionInfo = document.getElementById('versionInfo');
+        const versions  = await getLatestVersionInfo();
+
+        
+        if (deviceType === 'iOS') {
+                // deviceTypeText.textContent = '检测到 iOS 设备';
+                downloadBtn.href = versions.iOS.appStoreUrl;
+                downloadBtn.textContent = '前往 App Store';
+                tipsText.textContent = '点击按钮将跳转到 App Store 下载应用。';
+            } else if (deviceType === 'Android') {
+                // deviceTypeText.textContent = '检测到 Android 设备';
+                downloadBtn.href = versions.android.downloadUrl;
+                downloadBtn.textContent = '下载';
+                tipsText.textContent = '如果下载未开始，请检查浏览器权限或尝试使用其他浏览器。';
+                // alert ("1234567")
+            } else {
+                deviceTypeText.textContent = '未识别设备类型';
+                downloadBtn.href = versions.android.downloadUrl;
+                downloadBtn.textContent = '下载';
+                tipsText.textContent = '建议在 Android 或 iOS 设备上打开此页面。';
+            }
+    }
+        
+
+        // 页面加载时执行
+        window.onload = function() {
+            initDownloadPage();    
+        };
+    </script>
+</body>
+</html>
